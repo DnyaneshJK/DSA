@@ -11,6 +11,6 @@ class Solution {
                 l++;
             }
         }
-        return r+1;
+        return l;
     }
 }
