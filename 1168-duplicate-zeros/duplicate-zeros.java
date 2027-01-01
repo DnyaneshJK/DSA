@@ -1,26 +1,27 @@
 class Solution {
     public void duplicateZeros(int[] arr) {
-        int n = arr.length;
-        int zeros = 0;
-        for (int k = 0; k < n; k++) {
-            if (arr[k] == 0) zeros++;
+        int c=0;
+        for(int i=0;i<arr.length;i++){
+            if(arr[i]==0) c++;
         }
 
-        int j = n - 1;
+        int i=arr.length-1;
+        int j=arr.length-1+c;
 
-        for (int i = n - 1 + zeros; j >= 0; i--) {
-            if (i < n) {
-                arr[i] = arr[j];
+        while(i!=j){
+            if(j<arr.length){
+                arr[j]=arr[i];
             }
-
-            if (arr[j] == 0) {
-                i--;
-                if (i < n && i >= 0) {
-                    arr[i] = 0;
-                }
-            }
-
             j--;
+
+            if(arr[i]==0){
+                if(j<arr.length){
+                    arr[j]=0;
+                }
+                j--;
+            }
+            i--;
+
         }
     }
 }
